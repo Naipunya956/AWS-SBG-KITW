@@ -1,0 +1,6 @@
+{
+  "name": "AWS Student Builder Group — KITW",
+  "description": "Interactive pixel-art community world for AWS Student Builder Group at Kakatiya Institute of Technology and Science for Women, Nizamabad. Learn. Build. Connect.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
