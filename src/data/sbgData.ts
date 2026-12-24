@@ -145,9 +145,12 @@ export const COMPLETED_EVENTS: CompletedEvent[] = [
     dateInfo: '25 July 2026',
     venue: 'Kakatiya Institute of Technology and Science for Women (KITW), Nizamabad',
     status: 'Completed Event',
-    stats: [{ label: 'Date', value: '25 July 2026' }],
+    stats: [
+      { label: 'Date', value: '25 July 2026' },
+      { label: 'Attendees', value: '60' },
+    ],
     highlights: [
-      'Held on 25 July 2026 at KITW',
+      '60 attendees on 25 July 2026 at KITW',
       'Introduced core AWS concepts and cloud computing fundamentals',
       'Welcomed first-time cloud learners across campus',
     ],
