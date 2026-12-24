@@ -1,3 +1,7 @@
+import awsFundamentalsPhoto from '../assets/images/aws-fundamentals.jpg';
+import buildWithKiroPhoto from '../assets/images/build-with-kiro.jpg';
+import awsSimulearnPhoto from '../assets/images/aws-simulearn.jpeg';
+
 export interface EventStat {
   label: string;
   value: string;
@@ -7,6 +11,10 @@ export interface EventPhoto {
   src: string;
   caption: string;
   alt: string;
+  width: number;
+  height: number;
+  /** Tailwind object-position class to keep faces and key subjects centered in cover crops */
+  objectPositionClass?: string;
 }
 
 export interface CompletedEvent {
@@ -143,7 +151,16 @@ export const COMPLETED_EVENTS: CompletedEvent[] = [
       'Introduced core AWS concepts and cloud computing fundamentals',
       'Welcomed first-time cloud learners across campus',
     ],
-    photos: [],
+    photos: [
+      {
+        src: awsFundamentalsPhoto,
+        caption: 'AWS Fundamentals session at KITW campus, Nizamabad.',
+        alt: 'Students attending the AWS Fundamentals introductory session with laptops and a projected presentation inside a classroom at KITW, Nizamabad.',
+        width: 1536,
+        height: 2048,
+        objectPositionClass: 'object-[50%_64%]',
+      },
+    ],
   },
   {
     id: 'build-with-kiro',
@@ -169,7 +186,17 @@ export const COMPLETED_EVENTS: CompletedEvent[] = [
       'Hands-on building activity using Kiro',
       'Focused on practical project exploration at KITW',
     ],
-    photos: [],
+    photos: [
+      {
+        src: buildWithKiroPhoto,
+        caption: 'Build with Kiro hands-on workshop at IT Towers, Nizamabad.',
+        alt: 'Participants working on laptops across rows of desks during the Build with Kiro hands-on workshop at IT Towers, Nizamabad, with a speaker presenting at the AWS Student Builder Group podium.',
+        // Raw file is 4032x3024 with EXIF orientation 6; browsers display it as 3024x4032 portrait.
+        width: 3024,
+        height: 4032,
+        objectPositionClass: 'object-[50%_76%]',
+      },
+    ],
   },
   {
     id: 'aws-simulearn-week',
@@ -195,7 +222,16 @@ export const COMPLETED_EVENTS: CompletedEvent[] = [
       'Completed AWS SimuLearn learning activity',
       'Strengthened practical understanding of AWS concepts at KITW',
     ],
-    photos: [],
+    photos: [
+      {
+        src: awsSimulearnPhoto,
+        caption: 'Participants and organizers during AWS SimuLearn Week at IT Towers, Nizamabad.',
+        alt: 'Group photograph of smiling students and AWS Student Builder Group organizers in purple shirts holding AWS cubes during AWS SimuLearn Week at IT Towers, Nizamabad.',
+        width: 1600,
+        height: 1200,
+        objectPositionClass: 'object-[50%_80%]',
+      },
+    ],
   },
 ];
 

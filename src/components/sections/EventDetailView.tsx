@@ -17,6 +17,8 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
   allEvents,
 }) => {
   const otherEvents = allEvents.filter((e) => e.id !== event.id);
+  const leadPhoto = event.photos[0];
+  const extraPhotos = event.photos.slice(1);
 
   return (
     <article className="min-h-screen bg-[#080808] text-[#F4F0F5] pt-24 pb-24 border-b border-white/10">
@@ -41,6 +43,28 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
           <p className="mt-4 text-[15px] leading-[1.7] text-[#C4B9D3] max-w-2xl">
             {event.summary}
           </p>
+
+          {leadPhoto && (
+            <figure className="mt-8 bg-[#11081E] border border-white/12 overflow-hidden">
+              <div className="aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#0B0613]">
+                <img
+                  src={leadPhoto.src}
+                  alt={leadPhoto.alt}
+                  width={leadPhoto.width}
+                  height={leadPhoto.height}
+                  decoding="async"
+                  className={`w-full h-full object-cover block ${
+                    leadPhoto.objectPositionClass ?? 'object-center'
+                  }`}
+                />
+              </div>
+              {leadPhoto.caption && (
+                <figcaption className="px-4 sm:px-5 py-3 border-t border-white/10 text-xs font-mono-tabular text-[#B9A4D6]">
+                  {leadPhoto.caption}
+                </figcaption>
+              )}
+            </figure>
+          )}
         </header>
 
         {/* Verified details strip */}
@@ -92,15 +116,23 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
             photographs
           </h2>
 
-          {event.photos.length > 0 ? (
+          {extraPhotos.length > 0 ? (
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {event.photos.map((photo, idx) => (
-                <figure key={idx} className="border border-white/12 bg-[#11081E]">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="w-full aspect-[4/3] object-cover block"
-                  />
+              {extraPhotos.map((photo, idx) => (
+                <figure key={idx} className="border border-white/12 bg-[#11081E] overflow-hidden">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#0B0613]">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover block ${
+                        photo.objectPositionClass ?? 'object-center'
+                      }`}
+                    />
+                  </div>
                   {photo.caption && (
                     <figcaption className="px-4 py-3 text-xs text-[#C4B9D3]">
                       {photo.caption}
@@ -109,6 +141,11 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                 </figure>
               ))}
             </div>
+          ) : leadPhoto ? (
+            <p className="mt-4 text-xs font-mono-tabular text-[#9F91B2]">
+              Official photograph from {formatEventTitle(event.title)} is featured above.
+              Additional verified photographs will be added here as they are shared.
+            </p>
           ) : (
             <div className="mt-6 p-8 border border-dashed border-white/15 bg-[#11081E] flex items-center gap-4">
               <ImageOff className="w-4 h-4 text-[#9D71F9] shrink-0" aria-hidden="true" />

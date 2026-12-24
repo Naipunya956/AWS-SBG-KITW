@@ -103,19 +103,20 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onSelectEvent }) =
           completed events
         </p>
 
-        {/* Technical log / archive rows — zero fake event photos or illustrations */}
+        {/* Technical log / archive rows with verified event photographs */}
         <div className="divide-y divide-white/10">
           {COMPLETED_EVENTS.map((event, idx) => {
             const metricsSummary = event.stats
               .filter((s) => s.label !== 'Dates' && s.label !== 'Date')
               .map((s) => `${s.value} ${s.label.toLowerCase()}`);
+            const leadPhoto = event.photos[0];
 
             return (
               <button
                 key={event.id}
                 type="button"
                 onClick={() => onSelectEvent(event.id)}
-                className="group w-full text-left py-8 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors hover:bg-white/[0.025] -mx-3 px-3 sm:-mx-4 sm:px-4 cursor-pointer"
+                className="group w-full text-left py-8 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start transition-colors hover:bg-white/[0.025] -mx-3 px-3 sm:-mx-4 sm:px-4 cursor-pointer"
               >
                 <div className="lg:col-span-2 flex lg:flex-col justify-between gap-1 font-mono-tabular text-xs">
                   <span className="text-[#9D71F9]">0{idx + 1}</span>
@@ -124,7 +125,25 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onSelectEvent }) =
                   </span>
                 </div>
 
-                <div className="lg:col-span-6">
+                {leadPhoto && (
+                  <div className="lg:col-span-3 w-full">
+                    <div className="aspect-video w-full overflow-hidden bg-[#11081E] border border-white/12 group-hover:border-[#7626B8]/70 transition-colors">
+                      <img
+                        src={leadPhoto.src}
+                        alt={leadPhoto.alt}
+                        width={leadPhoto.width}
+                        height={leadPhoto.height}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-cover block transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
+                          leadPhoto.objectPositionClass ?? 'object-center'
+                        }`}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className={leadPhoto ? 'lg:col-span-4' : 'lg:col-span-6'}>
                   <h3 className="font-sans text-lg sm:text-xl font-semibold text-[#FFFFFF] group-hover:text-[#D4B8FA] transition-colors tracking-[-0.015em]">
                     {formatEventTitle(event.title)}
                   </h3>
@@ -136,7 +155,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onSelectEvent }) =
                   </p>
                 </div>
 
-                <div className="lg:col-span-3 text-xs font-mono-tabular text-[#A99CBE] space-y-1">
+                <div
+                  className={`${
+                    leadPhoto ? 'lg:col-span-2' : 'lg:col-span-3'
+                  } text-xs font-mono-tabular text-[#A99CBE] space-y-1`}
+                >
                   {metricsSummary.length > 0 ? (
                     metricsSummary.map((line) => (
                       <p key={line} className="text-[#E6DFF0]">

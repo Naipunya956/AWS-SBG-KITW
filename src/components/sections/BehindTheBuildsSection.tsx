@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Image as ImageIcon } from 'lucide-react';
-import { COMPLETED_EVENTS, UPCOMING_EVENT } from '../../data/sbgData';
+import { COMPLETED_EVENTS, EventPhoto, UPCOMING_EVENT } from '../../data/sbgData';
 import { formatEventTitle } from './EventsSection';
 
 interface ArchiveBucket {
@@ -8,7 +8,7 @@ interface ArchiveBucket {
   label: string;
   date: string;
   venue: string;
-  photos: { src: string; caption: string; alt: string }[];
+  photos: EventPhoto[];
   upcoming?: boolean;
 }
 
@@ -108,11 +108,19 @@ export const BehindTheBuildsDrawer: React.FC = () => {
                     key={photo.src}
                     className="bg-[#11081E] border border-white/10 overflow-hidden"
                   >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="w-full aspect-[4/3] object-cover"
-                    />
+                    <div className="aspect-video w-full overflow-hidden bg-[#0B0613]">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-cover block ${
+                          photo.objectPositionClass ?? 'object-center'
+                        }`}
+                      />
+                    </div>
                     <figcaption className="px-3 py-2 text-[11px] font-mono-tabular text-[#B9A4D6]">
                       {photo.caption}
                     </figcaption>
